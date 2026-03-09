@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Thabo Tshabalala | Portfolio</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav>
+
+<div class="logo">Thabo Tshabalala</div>
+
+<i class="fas fa-bars menu-icon" onclick="toggleMenu()"></i>
+
+<ul id="nav-menu">
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- HOME SECTION -->
+<section class="home">
+
+<div class="home-text">
+
+<h1>Hello, I'm Thabo Tshabalala</h1>
+
+<h2>Software Engineer | AI Developer</h2>
+
+<p>
+I design scalable backend systems, AI solutions, and intelligent
+web applications that deliver reliable and high-performance experiences.
+</p>
+
+<div class="buttons">
+
+<a href="about.html" class="btn">View Projects</a>
+<a href="contact.html" class="btn secondary">Hire Me</a>
+
+</div>
+
+</div>
+
+<div class="home-image">
+<img src="C:\Users\TOSHIBA\OneDrive\Documents\bootcamp tasks\Portfolio\picture\Picture Portfolio of Thabo Tshabalala.png" alt="Thabo Tshabalala">
+</div>
+
+</section>
+
+<!-- CHAT BUTTON -->
+<div class="chat-button" onclick="openChat()">
+Thabo's Assistant
+</div>
+
+<!-- AI CHATBOX -->
+<div id="chatbox" class="chatbox">
+
+<div class="chat-header">
+Thabo's Assistant
+<span onclick="closeChat()">✖</span>
+</div>
+
+<div id="chat-body" class="chat-body">
+
+<div class="bot-message">
+Hello 👋 I'm Thabo's AI assistant. Ask me about skills, projects, or experience.
+</div>
+
+</div>
+
+<div class="chat-input">
+<input type="text" id="userInput" placeholder="Ask something..." />
+<button onclick="sendMessage()">Send</button>
+</div>
+
+</div>
+
+<!-- CHAT SCRIPT -->
+<script>
+function openChat() {
+    document.getElementById("chatbox").style.display = "block";
+}
+
+function closeChat() {
+    document.getElementById("chatbox").style.display = "none";
+}
+
+function sendMessage(){
+    let input = document.getElementById("userInput");
+    let message = input.value.toLowerCase();
+    let chatBody = document.getElementById("chat-body");
+
+    if(message.trim() === "") return;
+
+    chatBody.innerHTML += `<div class="user-message">${message}</div>`;
+
+    let response = "Sorry, I didn't understand that.";
+
+    if(message.includes("skills")){
+        response = "Thabo specializes in Backend Development, AI, Machine Learning, Networking, and Data Annotation.";
+    }
+    else if(message.includes("project")){
+        response = "Thabo has built AI object detection systems, recommendation systems, and backend web applications.";
+    }
+    else if(message.includes("experience")){
+        response = "Thabo has experience in Software Engineering, Data Annotation, AI development, and Networking technologies.";
+    }
+    else if(message.includes("contact")){
+        response = "You can contact Thabo via email: thaboteebo01@email.com or LinkedIn.";
+    }
+    else if(message.includes("ai")){
+        response = "Thabo works with AI technologies including PyTorch, computer vision, and machine learning models.";
+    }
+
+    setTimeout(() => {
+        chatBody.innerHTML += `<div class="bot-message">${response}</div>`;
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }, 500);
+
+    input.value = "";
+}
+
+// ✅ MOBILE MENU TOGGLE
+function toggleMenu() {
+    let menu = document.getElementById("nav-menu");
+    menu.classList.toggle("active"); // adds/removes 'active' class from CSS
+}
+</script>
+
+<footer>
+© 2026 Thabo Tshabalala | Software Engineer
+</footer>
+
+</body>
+</html>
